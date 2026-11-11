@@ -21,5 +21,27 @@ class TestPiFileWriter(unittest.TestCase):
         os.remove("temp.txt") 
         pass
 
+    def test_file_overwriting(self):
+        #arrange
+        temp_file_msg1 = "1"
+        temp_file_msg2 = "2"
+        temp_path = "temp.txt" 
+
+        #act
+        with open(temp_path,"w") as file1:
+            file1.write(temp_file_msg1)
+        file_msg_1 = open(temp_path,"r").read()
+        
+        PiFileWriter.write(temp_file_msg2,temp_path)
+
+        file_msg_2 = open(temp_path,"r").read()
+
+        #assert
+        self.assertNotEqual(file_msg_1,file_msg_2)
+        #cleanup
+        os.remove("temp.txt") 
+        pass
+    
+
 if __name__ == '__main__':
     unittest.main()
