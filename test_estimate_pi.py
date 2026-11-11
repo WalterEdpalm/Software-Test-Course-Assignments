@@ -8,6 +8,11 @@ class TestEstimatePi(unittest.TestCase):
         pi_actual = estimate_pi(1000000)
         self.assertAlmostEqual(pi_expected, pi_actual, delta=0.01)
 
+    def test_estimate_pi_return(self):
+        # Test if n = 0 will raise ZeroDivisionError
+        with self.assertRaises(ZeroDivisionError):
+            estimate_pi(0)
+
 class TestPiFileWriter(unittest.TestCase):
     def test_file_creation(self):
         #arrange
