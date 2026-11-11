@@ -3,3 +3,4 @@ __pycache__
 .pytest_cache
 .coverage
 private_testing_file.py
+temp.txt

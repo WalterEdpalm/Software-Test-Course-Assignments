@@ -8,7 +8,7 @@ class TestEstimatePi(unittest.TestCase):
         pi_actual = estimate_pi(1000000)
         self.assertAlmostEqual(pi_expected, pi_actual, delta=0.01)
 
-class TestPiFileWriterPath(unittest.TestCase):
+class TestPiFileWriter(unittest.TestCase):
     def test_file_creation(self):
         #arrange
         string = "3.1415"
