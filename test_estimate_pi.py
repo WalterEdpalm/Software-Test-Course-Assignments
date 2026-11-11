@@ -1,4 +1,5 @@
 import unittest
+import os
 from estimate_pi import estimate_pi, PiFileWriter
 
 class TestEstimatePi(unittest.TestCase):
@@ -7,6 +8,18 @@ class TestEstimatePi(unittest.TestCase):
         pi_actual = estimate_pi(1000000)
         self.assertAlmostEqual(pi_expected, pi_actual, delta=0.01)
 
+class TestPiFileWriterPath(unittest.TestCase):
+    def test_file_creation(self):
+        #arrange
+        string = "3.1415"
+        temp_path = "temp.txt"
+        #act
+        PiFileWriter.write(string,temp_path)
+        #assert
+        self.assertTrue(os.path.exists('temp.txt'))
+        #cleanup
+        os.remove("temp.txt") 
+        pass
 
 if __name__ == '__main__':
     unittest.main()
