@@ -1,5 +1,6 @@
 import unittest
 import os
+from unittest.mock import mock_open, patch
 from estimate_pi import estimate_pi, PiFileWriter
 
 class TestEstimatePi(unittest.TestCase):
@@ -46,7 +47,32 @@ class TestPiFileWriter(unittest.TestCase):
         #cleanup
         os.remove("temp.txt") 
         pass
-    
+
+    def test_mock_write_file(self):
+        # test if the open() function is called with the correct name
+
+        # setup data for mocking
+        file_content = "test content"
+        filepath = "output.txt"
+        encoding = "utf8"
+
+        # create a specific mock for the open() file function
+        mock = mock_open()
+
+        # since the function open() is a built-in function in python
+        # patch is used to be directed to get the specific open() function we want to mock
+        # that is why patch('builtin.open') shows which function to mock (could probably be compared with os.open() which is another function)
+        # and patch(mock) tells which mock is used
+        with patch("builtins.open", mock):
+            # here, we call the write function
+            # but once open() is called, it calls the mock instead
+            PiFileWriter.write(file_content, filepath)
+
+            # now we check if the open() function was called with the same defined parameters
+            mock.assert_called_once_with(filepath, "w", encoding=encoding)
+
+
+
 
 if __name__ == '__main__':
     unittest.main()
