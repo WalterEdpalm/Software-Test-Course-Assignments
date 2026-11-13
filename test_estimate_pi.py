@@ -36,14 +36,20 @@ class TestPiFileWriter(unittest.TestCase):
         #act
         with open(temp_path,"w") as file1:
             file1.write(temp_file_msg1)
-        file_msg_1 = open(temp_path,"r").read()
+        f = open(temp_path,"r")
+        file_msg_1 = f.read()
+        f.close()
         
         PiFileWriter.write(temp_file_msg2,temp_path)
 
-        file_msg_2 = open(temp_path,"r").read()
+        f = open(temp_path,"r")
+        file_msg_2 = f.read()
+        f.close()
 
         #assert
         self.assertNotEqual(file_msg_1,file_msg_2)
+        
+        file_msg_1
         #cleanup
         os.remove("temp.txt") 
         pass
