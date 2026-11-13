@@ -49,7 +49,6 @@ class TestPiFileWriter(unittest.TestCase):
         #assert
         self.assertNotEqual(file_msg_1,file_msg_2)
         
-        file_msg_1
         #cleanup
         os.remove("temp.txt") 
         pass
