@@ -1,26 +1,35 @@
 
 import hashlib
+import json
 import pickle
 import platform
 
 
-# Test input
-data = [10, 20, 30]
+def main():
+    data = [10, 20, 30]
+    protocol = 4
 
-# Serialize the input
-serialized_data = pickle.dumps(data, protocol=4)
+    # Serialize the input and calculate its hash
+    serialized_data = pickle.dumps(data, protocol=protocol)
+    hash_value = hashlib.sha256(serialized_data).hexdigest()
 
-# Calculate SHA-256 hash
-hash_value = hashlib.sha256(serialized_data).hexdigest()
+    # Collect test results and environment information
+    result = {
+        "operating_system": platform.system(),
+        "os_version": platform.release(),
+        "python_version": platform.python_version(),
+        "architecture": platform.machine(),
+        "pickle_protocol": protocol,
+        "input": data,
+        "sha256": hash_value
+    }
 
-# Display environment information
-print("Operating system:", platform.system())
-print("OS version:", platform.release())
-print("Python version:", platform.python_version())
-print("Architecture:", platform.machine())
-print("Pickle protocol:", 4)
+    # Save the result to a JSON file
+    with open("result.json", "w", encoding="utf-8") as file:
+        json.dump(result, file, indent=4)
 
-# Display results
-print("Input:", data)
-print("Serialized data:", serialized_data)
-print("SHA-256:", hash_value)
+    print(json.dumps(result, indent=4))
+
+
+if __name__ == "__main__":
+    main()

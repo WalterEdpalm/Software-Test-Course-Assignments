@@ -4,3 +4,7 @@ __pycache__
 .coverage
 private_testing_file.py
 temp.txt
+
+# Generated stability test results
+result.json
+/results/

@@ -2,10 +2,6 @@
 name: TC02 - Operating Systems
 
 on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -28,3 +24,33 @@ jobs:
 
       - name: Generate pickle hash
         run: python project/stability/generate_hashes.py
+
+      - name: Upload hash result
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.os }}
+          path: result.json
+          if-no-files-found: error
+
+  compare-hashes:
+    needs: test-os
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Download hash results
+        uses: actions/download-artifact@v5
+        with:
+          path: results
+          pattern: result-*
+
+      - name: Compare pickle hashes
+        run: python project/stability/compare_hashes.py
+
