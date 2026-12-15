@@ -2,16 +2,16 @@
 import json
 from pathlib import Path
 
+from project.utils.hash_utils import compare_hashes
+
 
 def main():
     results = []
 
-    # Read all JSON result files
     for file in Path("results").rglob("result.json"):
         with file.open(encoding="utf-8") as result_file:
             results.append(json.load(result_file))
 
-    # Verify that all operating systems are included
     expected_systems = {"Windows", "Linux", "Darwin"}
     actual_systems = {
         result["operating_system"] for result in results
@@ -20,17 +20,15 @@ def main():
     if len(results) != 3 or actual_systems != expected_systems:
         raise RuntimeError("Missing or unexpected OS results.")
 
-    # Display the hash from each operating system
     for result in results:
         print(
             f"{result['operating_system']}: "
             f"{result['sha256']}"
         )
 
-    # Compare the hash values
-    hashes = {result["sha256"] for result in results}
+    hashes = [result["sha256"] for result in results]
 
-    if len(hashes) != 1:
+    if not compare_hashes(hashes):
         raise AssertionError(
             "TC02 FAILED: Hash values are different."
         )

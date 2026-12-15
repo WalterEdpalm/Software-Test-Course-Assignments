@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Generate pickle hash
-        run: python project/stability/generate_hashes.py
+        run: python -m project.stability.generate_hashes
 
       - name: Upload hash result
         uses: actions/upload-artifact@v4
@@ -52,5 +52,5 @@ jobs:
           pattern: result-*
 
       - name: Compare pickle hashes
-        run: python project/stability/compare_hashes.py
+        run: python -m project.stability.compare_hashes
 
