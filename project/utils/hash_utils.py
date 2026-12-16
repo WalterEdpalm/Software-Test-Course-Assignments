@@ -1,3 +1,4 @@
+"""Shared utilities for pickle hashing and hash comparison."""
 
 import hashlib
 import pickle
@@ -12,3 +13,4 @@ def generate_hash(data, protocol=4):
 def compare_hashes(hashes):
     """Check if at least two hashes exist and are identical."""
     return len(hashes) >= 2 and len(set(hashes)) == 1
+

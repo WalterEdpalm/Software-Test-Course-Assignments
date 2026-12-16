@@ -1,4 +1,6 @@
+
 __pycache__
+*.pyc
 .ipynb_checkpoints
 .pytest_cache
 .coverage
@@ -7,4 +9,5 @@ temp.txt
 
 # Generated stability test results
 result.json
+summary.json
 /results/

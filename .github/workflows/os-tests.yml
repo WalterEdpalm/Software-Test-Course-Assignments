@@ -26,7 +26,7 @@ jobs:
         run: python -m project.stability.generate_hashes
 
       - name: Upload hash result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: result-${{ matrix.os }}
           path: result.json
@@ -46,11 +46,19 @@ jobs:
           python-version: "3.12"
 
       - name: Download hash results
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           path: results
           pattern: result-*
 
       - name: Compare pickle hashes
         run: python -m project.stability.compare_hashes
+
+      - name: Upload comparison summary
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tc02-summary
+          path: summary.json
+          if-no-files-found: warn
 
