@@ -2,19 +2,7 @@ import unittest
 import pickle
 
 class TestDataConsistency(unittest.TestCase):
-    def temp_test_data_preservation(self):
-        #arrange - need data
-        org_dict = {"name": "Joe", "age": 30,"game": "Barotrauma"}
-        transformed_dict = org_dict
-        
-        #act
-        transformed_dict = pickle.dumps(transformed_dict)
-        transformed_dict = pickle.loads(transformed_dict)
-
-        #assert - compare python objects
-        self.assertEqual(org_dict,transformed_dict)
-    
-    def test_data_preservation(self):
+    def test_data_value_preservation(self):
         #arrange
         datatypes = [
             str("Hello"),
@@ -34,13 +22,10 @@ class TestDataConsistency(unittest.TestCase):
         ]
         #act
         for i in range(0,len(datatypes)):
-            with self.subTest(msg=type(datatypes[i])):
+            with self.subTest(msg=f'Subtest testing value preservation of datatype {type(datatypes[i])}'):
                 serialized_value = pickle.dumps(datatypes[i])
                 #assert
-                self.assertEqual(datatypes[i],pickle.loads(serialized_value))
-
-        
-
+                self.assertEqual(datatypes[i],pickle.loads(serialized_value))     
 
 
 
