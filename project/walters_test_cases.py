@@ -52,6 +52,19 @@ class TestDataConsistency(unittest.TestCase):
                 #assert
                 self.assertEqual(type(datatypes[i]),type(pickle.loads(serialized_value)))     
     
+    def test_float_point_accuracy(self):
+        #arrange
+        float_value = 0.1 + 0.3
+        #print(format(float_value, ".64f")) #Check 1.0 + 3.0 and their decimals. 
+
+        #act
+        serialized_float_value = pickle.dumps(float_value)
+        deserialized_float_value = pickle.loads(serialized_float_value)
+        #assert
+        self.assertEqual(float_value,deserialized_float_value)
+
+
+
 
 if __name__ == '__main__':
     unittest.main()
